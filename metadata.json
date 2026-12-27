@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix Remix سامانه هوشمند حضور و غیاب ST-Face 130",
+  "description": "مدیریت جامع پرسنل، گروه‌های کاری، شیفت‌ها، تقویم شمسی و تعطیلات رسمی، عکس پرسنل و خروجی اکسل چندبرگه",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

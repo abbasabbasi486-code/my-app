@@ -1,0 +1,624 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Vazirmatn", Tahoma, "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Vazirmatn", Tahoma, "Segoe UI", system-ui, sans-serif;
+}
+
+@layer base {
+  :root {
+    --app-header-h: 4rem;
+    --font-scale: 1;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    direction: rtl;
+    font-size: 15px;
+    font-feature-settings: "ss01" 1, "tnum" 1;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body,
+  button,
+  input,
+  select,
+  textarea {
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01" 1, "tnum" 1;
+  }
+
+  body {
+    background-color: #e3e8ef;
+    color: #0f172a;
+    overflow-x: clip;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: left 0.6rem center;
+    background-size: 0.95rem;
+    padding-left: 2rem;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Make fixed micro font classes scale harmoniously with root font-size */
+.text-\[10px\] {
+  font-size: 0.67rem !important;
+}
+.text-\[11px\] {
+  font-size: 0.74rem !important;
+}
+
+/* Ensure sticky table headers stay cleanly above rows and below app header */
+.sticky-report-thead th {
+  position: sticky;
+  top: var(--app-header-h, 4rem);
+  z-index: 20;
+  background-color: #f1f5f9;
+  box-shadow: inset 0 -1px 0 #cbd5e1;
+}
+
+html.dark .sticky-report-thead th {
+  background-color: #0f172a;
+  box-shadow: inset 0 -1px 0 #334155;
+}
+
+/* Sticky table headers inside self-contained scrollable containers (prevents bleed-through) */
+.sticky-inner-thead th {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background-color: #f1f5f9;
+  box-shadow: inset 0 -1px 0 #cbd5e1;
+}
+
+html.dark .sticky-inner-thead th {
+  background-color: #0f172a;
+  box-shadow: inset 0 -1px 0 #334155;
+}
+
+/* Clean vertical & horizontal grid lines compatible with RTL and border-separate tables */
+.table-grid th:not(:last-child),
+.table-grid td:not(:last-child) {
+  border-left: 1px solid #e2e8f0;
+}
+.table-grid th {
+  border-bottom: 1px solid #cbd5e1;
+}
+.table-grid tbody tr:not(:last-child) td {
+  border-bottom: 1px solid #e2e8f0;
+}
+
+html.dark .table-grid th:not(:last-child),
+html.dark .table-grid td:not(:last-child) {
+  border-left-color: #334155;
+}
+html.dark .table-grid th {
+  border-bottom-color: #475569;
+}
+html.dark .table-grid tbody tr:not(:last-child) td {
+  border-bottom-color: #1e293b;
+}
+
+/* Ensure Recharts text uses Persian font & scales reasonably */
+.recharts-wrapper,
+.recharts-wrapper text,
+.recharts-legend-item-text,
+.recharts-default-tooltip {
+  font-family: var(--font-sans) !important;
+  font-feature-settings: "ss01" 1, "tnum" 1;
+}
+
+/* Subtle custom scrollbars for wide data tables on small screens */
+.table-scroll::-webkit-scrollbar {
+  height: 7px;
+  width: 7px;
+}
+.table-scroll::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+.table-scroll::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+.table-scroll::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* =====================================================
+   Dark Mode (Night Mode) — Cohesive High-Contrast Theme
+   ===================================================== */
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark body {
+  background-color: #0b1120;
+  color: #e2e8f0;
+}
+
+html.dark .bg-slate-50,
+html.dark .bg-slate-50\/40,
+html.dark .bg-slate-50\/50,
+html.dark .bg-slate-50\/60,
+html.dark .bg-slate-50\/70,
+html.dark .bg-slate-50\/80 {
+  background-color: #0f172a;
+}
+
+html.dark .bg-white,
+html.dark .bg-white\/95,
+html.dark .bg-white\/90,
+html.dark .bg-white\/80 {
+  background-color: #131c2e;
+}
+
+html.dark .bg-slate-100 {
+  background-color: #1e293b;
+}
+
+html.dark .bg-slate-200,
+html.dark .bg-slate-200\/70 {
+  background-color: #334155;
+}
+
+html.dark .hover\:bg-slate-50:hover,
+html.dark .hover\:bg-slate-50\/70:hover,
+html.dark .hover\:bg-slate-50\/80:hover,
+html.dark .hover\:bg-slate-100:hover,
+html.dark .hover\:bg-white:hover {
+  background-color: #1b273d;
+}
+
+html.dark .hover\:bg-slate-200:hover,
+html.dark .hover\:bg-slate-200\/70:hover {
+  background-color: #334155;
+}
+
+html.dark .border-slate-100,
+html.dark .border-slate-200,
+html.dark .border-slate-200\/70 {
+  border-color: #243247;
+}
+
+html.dark .border-slate-300 {
+  border-color: #334155;
+}
+
+html.dark .divide-slate-100 > *,
+html.dark .divide-slate-200 > * {
+  border-color: #1f2d42;
+}
+
+html.dark .text-slate-900 {
+  color: #f1f5f9;
+}
+
+html.dark .text-slate-800 {
+  color: #e2e8f0;
+}
+
+html.dark .text-slate-700 {
+  color: #cbd5e1;
+}
+
+html.dark .text-slate-600 {
+  color: #94a3b8;
+}
+
+html.dark .text-slate-500 {
+  color: #8295ae;
+}
+
+html.dark .text-slate-400 {
+  color: #64748b;
+}
+
+html.dark input,
+html.dark select,
+html.dark textarea {
+  background-color: #0f172a;
+  color: #f1f5f9;
+  border-color: #334155;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #64748b;
+}
+
+html.dark select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+/* Soft semantic surfaces in dark mode */
+html.dark .bg-emerald-50,
+html.dark .bg-emerald-50\/30,
+html.dark .bg-emerald-50\/40,
+html.dark .bg-emerald-50\/50,
+html.dark .bg-emerald-50\/70,
+html.dark .bg-emerald-100 {
+  background-color: rgba(16, 185, 129, 0.14);
+}
+html.dark .hover\:bg-emerald-50\/30:hover,
+html.dark .hover\:bg-emerald-100:hover {
+  background-color: rgba(16, 185, 129, 0.22);
+}
+html.dark .border-emerald-200 {
+  border-color: rgba(16, 185, 129, 0.35);
+}
+html.dark .border-emerald-400 {
+  border-color: rgba(52, 211, 153, 0.6);
+}
+html.dark .text-emerald-700,
+html.dark .text-emerald-800,
+html.dark .text-emerald-900,
+html.dark .text-emerald-950 {
+  color: #6ee7b7;
+}
+
+html.dark .bg-amber-50,
+html.dark .bg-amber-50\/40,
+html.dark .bg-amber-50\/50,
+html.dark .bg-amber-50\/70,
+html.dark .bg-amber-100 {
+  background-color: rgba(245, 158, 11, 0.14);
+}
+html.dark .hover\:bg-amber-100:hover {
+  background-color: rgba(245, 158, 11, 0.24);
+}
+html.dark .border-amber-200,
+html.dark .border-amber-200\/80,
+html.dark .border-amber-300 {
+  border-color: rgba(245, 158, 11, 0.38);
+}
+html.dark .border-amber-400 {
+  border-color: rgba(251, 191, 36, 0.6);
+}
+html.dark .text-amber-600,
+html.dark .text-amber-700,
+html.dark .text-amber-800,
+html.dark .text-amber-900,
+html.dark .text-amber-950 {
+  color: #fcd34d;
+}
+
+html.dark .bg-rose-50,
+html.dark .bg-rose-50\/70,
+html.dark .bg-rose-100 {
+  background-color: rgba(244, 63, 94, 0.14);
+}
+html.dark .hover\:bg-rose-50:hover,
+html.dark .hover\:bg-rose-100:hover {
+  background-color: rgba(244, 63, 94, 0.22);
+}
+html.dark .border-rose-200 {
+  border-color: rgba(244, 63, 94, 0.38);
+}
+html.dark .text-rose-600,
+html.dark .text-rose-700,
+html.dark .text-rose-800 {
+  color: #fda4af;
+}
+
+html.dark .bg-sky-50,
+html.dark .bg-sky-50\/40,
+html.dark .bg-sky-50\/70,
+html.dark .bg-sky-100 {
+  background-color: rgba(14, 165, 233, 0.14);
+}
+html.dark .hover\:bg-sky-100:hover {
+  background-color: rgba(14, 165, 233, 0.24);
+}
+html.dark .border-sky-200 {
+  border-color: rgba(14, 165, 233, 0.35);
+}
+html.dark .text-sky-700,
+html.dark .text-sky-800,
+html.dark .text-sky-900,
+html.dark .text-sky-950 {
+  color: #7dd3fc;
+}
+
+html.dark .bg-blue-50,
+html.dark .bg-blue-50\/40,
+html.dark .bg-blue-50\/50,
+html.dark .bg-blue-50\/60,
+html.dark .bg-blue-50\/70,
+html.dark .bg-blue-50\/90,
+html.dark .bg-blue-100 {
+  background-color: rgba(59, 130, 246, 0.16);
+}
+html.dark .hover\:bg-blue-50:hover,
+html.dark .hover\:bg-blue-100:hover {
+  background-color: rgba(59, 130, 246, 0.26);
+}
+html.dark .border-blue-200 {
+  border-color: rgba(59, 130, 246, 0.38);
+}
+html.dark .border-blue-400 {
+  border-color: rgba(96, 165, 250, 0.65);
+}
+html.dark .text-blue-700,
+html.dark .text-blue-800,
+html.dark .text-blue-900 {
+  color: #93c5fd;
+}
+
+html.dark .bg-indigo-50,
+html.dark .bg-indigo-100 {
+  background-color: rgba(99, 102, 241, 0.18);
+}
+html.dark .hover\:bg-indigo-100:hover {
+  background-color: rgba(99, 102, 241, 0.28);
+}
+html.dark .border-indigo-200 {
+  border-color: rgba(99, 102, 241, 0.4);
+}
+html.dark .text-indigo-700,
+html.dark .text-indigo-800 {
+  color: #a5b4fc;
+}
+
+html.dark .bg-teal-50,
+html.dark .bg-teal-100 {
+  background-color: rgba(20, 184, 166, 0.16);
+}
+html.dark .border-teal-200 {
+  border-color: rgba(20, 184, 166, 0.38);
+}
+html.dark .text-teal-700,
+html.dark .text-teal-800 {
+  color: #5eead4;
+}
+
+html.dark .bg-violet-50,
+html.dark .bg-violet-50\/40 {
+  background-color: rgba(139, 92, 246, 0.16);
+}
+html.dark .border-violet-200 {
+  border-color: rgba(139, 92, 246, 0.38);
+}
+html.dark .text-violet-700,
+html.dark .text-violet-800,
+html.dark .text-violet-900 {
+  color: #c4b5fd;
+}
+
+html.dark .bg-slate-900 {
+  background-color: #0b1220;
+}
+
+html.dark .recharts-default-tooltip {
+  background-color: #131c2e !important;
+  border-color: #334155 !important;
+  color: #f1f5f9 !important;
+}
+
+html.dark .recharts-tooltip-cursor,
+html.dark .recharts-rectangle.recharts-tooltip-cursor {
+  fill: rgba(148, 163, 184, 0.12) !important;
+  stroke: rgba(148, 163, 184, 0.25) !important;
+}
+
+html.dark .recharts-legend-item-text {
+  color: #cbd5e1 !important;
+}
+
+html.dark .recharts-cartesian-grid line {
+  stroke: #243247;
+}
+
+html.dark .recharts-cartesian-axis-tick-value {
+  fill: #94a3b8;
+}
+
+html.dark .table-scroll::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+html.dark .table-scroll::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+html.dark .table-scroll::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Print optimization: clean A4 view if user prints directly from browser */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 8mm;
+  }
+  aside,
+  header {
+    display: none !important;
+  }
+  .sticky-report-thead th,
+  .sticky-inner-thead th {
+    position: static !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}
+
+/* Sticky first (personnel) column for horizontal scrolling on RTL tables */
+.sticky-col-first th:first-child,
+.sticky-col-first td:first-child {
+  position: sticky;
+  right: 0;
+  background-color: #ffffff;
+  z-index: 5;
+  box-shadow: -6px 0 8px -6px rgba(15, 23, 42, 0.2), -1px 0 0 #cbd5e1;
+}
+.sticky-col-first thead th:first-child {
+  z-index: 30;
+  background-color: #f1f5f9;
+}
+.sticky-col-first tbody tr:hover td:first-child {
+  background-color: #f8fafc;
+}
+html.dark .sticky-col-first td:first-child {
+  background-color: #0f172a;
+}
+html.dark .sticky-col-first thead th:first-child {
+  background-color: #0f172a;
+}
+html.dark .sticky-col-first tbody tr:hover td:first-child {
+  background-color: #1e293b;
+}
+
+/* A4 WYSIWYG print preview & isolated print output */
+.a4-print-portal {
+  display: none;
+}
+.a4-sheet-preview table,
+.a4-sheet-print table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.a4-sheet-preview th,
+.a4-sheet-preview td,
+.a4-sheet-print th,
+.a4-sheet-print td {
+  border: 1px solid #cbd5e1;
+  padding: 4px 5px;
+  vertical-align: middle;
+}
+.a4-sheet-preview thead th,
+.a4-sheet-print thead th {
+  background-color: #f1f5f9 !important;
+  font-weight: 700;
+}
+
+@page a4land {
+  size: A4 landscape;
+  margin: 8mm;
+}
+@page a4port {
+  size: A4 portrait;
+  margin: 10mm;
+}
+
+@media print {
+  .sticky-col-first th:first-child,
+  .sticky-col-first td:first-child {
+    position: static !important;
+    box-shadow: none !important;
+  }
+  body.a4-preview-modal-open > *:not(.a4-print-portal) {
+    display: none !important;
+  }
+  body.a4-preview-modal-open .a4-print-portal {
+    display: block !important;
+  }
+  .a4-page-landscape {
+    page: a4land;
+  }
+  .a4-page-portrait {
+    page: a4port;
+  }
+  .a4-sheet-print {
+    direction: rtl;
+    font-size: 9pt;
+    color: #0f172a !important;
+    background: #ffffff !important;
+  }
+  .a4-sheet-print table {
+    font-size: 8pt;
+    line-height: 1.35;
+  }
+  .a4-sheet-print thead {
+    display: table-header-group;
+  }
+  .a4-sheet-print tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .a4-sheet-print th,
+  .a4-sheet-print td {
+    padding: 3px 4px !important;
+  }
+}
+
+/* Slightly darker light-mode canvas so white cards and items stand out clearly */
+html:not(.dark) body {
+  background-color: #e3e8ef;
+}
+.app-shell-bg {
+  background-color: #e3e8ef;
+}
+html.dark .app-shell-bg {
+  background-color: #0b1120;
+}
+
+/* Isolated single-page A4 printing for official request slips */
+.slip-print-portal {
+  display: none;
+}
+@page slipA4 {
+  size: A4 portrait;
+  margin: 6mm;
+}
+@media print {
+  body.slip-print-active > *:not(.slip-print-portal) {
+    display: none !important;
+  }
+  body.slip-print-active .slip-print-portal {
+    display: block !important;
+    page: slipA4;
+    background: #ffffff !important;
+  }
+  .slip-print-portal .slip-single-page {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    font-size: 9.5pt !important;
+    line-height: 1.3 !important;
+  }
+  .slip-print-portal .slip-single-page > div.border-2 {
+    padding: 10px 12px !important;
+  }
+  .slip-print-portal .slip-single-page * {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+  .slip-print-portal .slip-single-page .space-y-5 > * + * {
+    margin-top: 8px !important;
+  }
+  .slip-print-portal .slip-single-page .space-y-3 > * + * {
+    margin-top: 6px !important;
+  }
+  .slip-print-portal .slip-single-page .space-y-8 > * + * {
+    margin-top: 16px !important;
+  }
+  .slip-print-portal .slip-single-page .pt-8 {
+    padding-top: 14px !important;
+  }
+  .slip-print-portal .slip-single-page .pb-4 {
+    padding-bottom: 8px !important;
+  }
+  .slip-print-portal .slip-single-page .p-3\.5 {
+    padding: 7px 9px !important;
+  }
+  .slip-print-portal .slip-single-page table {
+    font-size: 9pt !important;
+  }
+  .slip-print-portal .slip-single-page th,
+  .slip-print-portal .slip-single-page td {
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+  }
+}
